@@ -1,0 +1,1219 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Placa de Wi-Fi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: duas colunas no desktop (formulário | placa sticky), empilhadas no celular. */
+:root{
+  --bg:#f6f8fb;
+  --surface:#ffffff;
+  --ink:#141a22;
+  --ink-soft:#5b6878;
+  --line:#dde3ea;
+  --accent:#1f4ed8;
+  --accent-soft:#e9eeff;
+  --ok:#0f7b4f;
+  --font-display:'Archivo', system-ui, -apple-system, sans-serif;
+  --font-body:'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1319;
+    --surface:#161d26;
+    --ink:#e9eef5;
+    --ink-soft:#97a3b4;
+    --line:#273140;
+    --accent:#7a9aff;
+    --accent-soft:#1b2540;
+    --ok:#45c08a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1319;
+  --surface:#161d26;
+  --ink:#e9eef5;
+  --ink-soft:#97a3b4;
+  --line:#273140;
+  --accent:#7a9aff;
+  --accent-soft:#1b2540;
+  --ok:#45c08a;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.55;
+  margin:0;
+}
+.wrap{
+  max-width:1120px;
+  margin:0 auto;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:0 56px;
+}
+
+/* ---------- topo ---------- */
+header{padding-block:40px 28px}
+h1{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:clamp(2rem, 5.5vw, 3rem);
+  line-height:1.05;
+  letter-spacing:-0.02em;
+  margin:0 0 12px;
+  text-wrap:balance;
+}
+.lead{
+  margin:0;
+  max-width:60ch;
+  color:var(--ink-soft);
+  font-size:1.0625rem;
+}
+.lead strong{color:var(--ink);font-weight:600}
+
+/* ---------- grid ---------- */
+.cols{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:36px;
+  align-items:start;
+}
+@media (max-width:860px){
+  .cols{grid-template-columns:minmax(0,1fr);gap:28px}
+}
+.col{min-width:0}
+
+/* ---------- formulário ---------- */
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:24px;
+}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+.field:last-child{margin-bottom:0}
+label{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:.9375rem;
+}
+.hint{font-size:.8125rem;color:var(--ink-soft);line-height:1.4}
+input[type="text"], input[type="password"], select{
+  font-family:var(--font-body);
+  font-size:1.0625rem;
+  padding:12px 14px;
+  border:1.5px solid var(--line);
+  border-radius:9px;
+  background:var(--bg);
+  color:var(--ink);
+  width:100%;
+}
+input[type="text"]:focus, input[type="password"]:focus, select:focus{
+  outline:2px solid var(--accent);
+  outline-offset:1px;
+  border-color:var(--accent);
+}
+.pwrow{display:flex;gap:8px;align-items:stretch}
+.pwrow input{flex:1;min-width:0}
+.ghost{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:.875rem;
+  padding:0 14px;
+  border:1.5px solid var(--line);
+  border-radius:9px;
+  background:transparent;
+  color:var(--ink-soft);
+  cursor:pointer;
+  white-space:nowrap;
+}
+.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.ghost:disabled{opacity:.6;cursor:default}
+.check{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  cursor:pointer;
+  padding:10px 0;
+  font-size:.9375rem;
+}
+.check input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--accent);flex:none}
+
+/* cores */
+.cores{display:flex;gap:10px;flex-wrap:wrap}
+.cor{
+  width:52px;height:52px;
+  border-radius:10px;
+  border:3px solid transparent;
+  box-shadow:0 0 0 1.5px var(--line);
+  cursor:pointer;
+  padding:0;
+}
+.cor[aria-pressed="true"]{
+  border-color:var(--accent);
+  box-shadow:0 0 0 1.5px var(--accent);
+}
+.cor:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+details{margin-top:4px;border-top:1px solid var(--line);padding-top:14px}
+summary{
+  cursor:pointer;
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:.875rem;
+  color:var(--ink-soft);
+}
+summary:hover{color:var(--accent)}
+details .field{margin-top:16px}
+
+/* ---------- prévia ---------- */
+.preview{position:sticky;top:16px}
+@media (max-width:860px){.preview{position:static}}
+.preview-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:12px;
+  flex-wrap:wrap;
+}
+h2{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:1.125rem;
+  margin:0;
+}
+.tag{
+  font-size:.75rem;
+  font-weight:600;
+  color:var(--accent);
+  background:var(--accent-soft);
+  padding:3px 9px;
+  border-radius:999px;
+}
+.placa-box{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:16px;
+}
+#saida{
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  border-radius:8px;
+  box-shadow:0 2px 14px rgba(20,26,34,.13);
+}
+#vazio{
+  border:2px dashed var(--line);
+  border-radius:8px;
+  padding:48px 20px;
+  text-align:center;
+  color:var(--ink-soft);
+  font-size:.9375rem;
+}
+.salvar{
+  margin-top:14px;
+  padding:14px 16px;
+  background:var(--accent-soft);
+  border-radius:10px;
+  font-size:.9375rem;
+  line-height:1.5;
+}
+.salvar b{font-family:var(--font-display)}
+
+/* ---------- blocos de texto ---------- */
+section{margin-top:44px}
+h3{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:1.25rem;
+  margin:0 0 16px;
+}
+.passos{
+  list-style:none;
+  padding:0;
+  margin:0;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:18px;
+}
+.passos li{min-width:0}
+.num{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:.8125rem;
+  color:var(--accent);
+  letter-spacing:.09em;
+  display:block;
+  margin-bottom:5px;
+}
+.passos p{margin:0;font-size:.9375rem;color:var(--ink-soft)}
+.passos p b{color:var(--ink);font-weight:600}
+
+.nota{
+  border-left:3px solid var(--ok);
+  padding:2px 0 2px 16px;
+  color:var(--ink-soft);
+  font-size:.9375rem;
+  max-width:62ch;
+}
+.nota b{color:var(--ink);font-weight:600}
+
+.apoio{
+  margin-top:44px;
+  border-top:1px solid var(--line);
+  padding-top:24px;
+}
+
+/* ---------- logo ---------- */
+.logorow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#logo-nome{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.travada{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+  background:var(--accent-soft);
+  border-radius:9px;
+  padding:12px 14px;
+  font-size:.9375rem;
+}
+.travada a{color:var(--accent);font-weight:600}
+.cadeado{font-family:var(--font-display);font-weight:700}
+
+/* ---------- venda ---------- */
+.venda{
+  background:var(--surface);
+  border:2px solid var(--accent);
+  border-radius:14px;
+  padding:24px;
+  margin-top:44px;
+}
+.venda h3{margin-top:0}
+.preco{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:2.25rem;
+  line-height:1.1;
+  color:var(--accent);
+  display:block;
+  margin:4px 0 2px;
+}
+.preco-sub{color:var(--ink-soft);font-size:.9375rem;margin:0 0 20px}
+.planos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.plano{
+  min-width:0;
+  border:1.5px solid var(--line);
+  border-radius:12px;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  background:var(--bg);
+  position:relative;
+}
+.plano.destaque{border:2px solid var(--accent);background:var(--accent-soft)}
+.selo{
+  position:absolute;
+  top:-11px;left:20px;
+  background:var(--accent);
+  color:#fff;
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:.6875rem;
+  letter-spacing:.06em;
+  padding:3px 10px;
+  border-radius:999px;
+}
+.plano .preco{font-size:1.875rem;margin:2px 0 0}
+.plano-nome{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:1rem;
+  margin:0 0 12px;
+}
+.plano-itens{
+  list-style:none;
+  padding:0;
+  margin:0 0 18px;
+  display:grid;
+  gap:7px;
+  font-size:.9375rem;
+  color:var(--ink-soft);
+}
+.plano-itens li{padding-left:20px;position:relative;min-width:0}
+.plano-itens li::before{
+  content:"";
+  position:absolute;
+  left:2px;top:.52em;
+  width:9px;height:9px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.plano-itens b{color:var(--ink)}
+.botao-plano{
+  margin-top:auto;
+  display:block;
+  width:100%;
+  text-align:center;
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:.9375rem;
+  padding:12px 16px;
+  border-radius:9px;
+  background:var(--accent);
+  color:#fff;
+  border:none;
+  cursor:pointer;
+}
+.botao-plano.secundario{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.botao-plano:hover{filter:brightness(1.08)}
+.botao-plano:disabled{opacity:.65;cursor:default;filter:none}
+.status-pagamento{
+  margin-top:18px;
+  padding:13px 16px;
+  background:var(--accent-soft);
+  border-radius:9px;
+  font-size:.9375rem;
+  line-height:1.5;
+}
+.status-pagamento.erro{background:#fbe7e7;color:#8f2323}
+.status-pagamento.ok{background:transparent;padding:0;color:var(--ok);font-weight:600}
+.suporte{
+  margin-top:14px;
+  font-size:.875rem;
+  color:var(--ink-soft);
+}
+.suporte a{color:var(--accent);font-weight:600}
+.liberado{
+  background:var(--surface);
+  border:2px solid var(--ok);
+  border-radius:14px;
+  padding:20px 24px;
+  margin-top:44px;
+}
+.liberado h3{margin:0 0 6px;color:var(--ok)}
+.liberado p{margin:0;color:var(--ink-soft);font-size:.9375rem}
+
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+
+<div class="wrap">
+
+<header>
+  <h1>Placa de Wi&#8209;Fi</h1>
+  <p class="lead">Monte uma placa pronta pra imprimir com o QR code da sua rede. Seu cliente aponta a câmera do celular e <strong>conecta sozinho, sem digitar senha nenhuma.</strong></p>
+</header>
+
+<div class="cols">
+
+  <!-- ============ FORMULÁRIO ============ -->
+  <div class="col">
+    <div class="card">
+
+      <div class="field">
+        <label for="ssid">Nome da rede (Wi-Fi)</label>
+        <span class="hint">É o nome que aparece na lista de redes do celular. Precisa ser igual, com as mesmas letras maiúsculas e minúsculas.</span>
+        <input type="text" id="ssid" value="Lanchonete Boa Praça" autocomplete="off" spellcheck="false">
+      </div>
+
+      <div class="field" id="campo-senha">
+        <label for="senha">Senha do Wi-Fi</label>
+        <div class="pwrow">
+          <input type="password" id="senha" value="bemvindo2026" autocomplete="off" spellcheck="false">
+          <button type="button" class="ghost" id="ver">Mostrar</button>
+        </div>
+      </div>
+
+      <label class="check" for="aberta">
+        <input type="checkbox" id="aberta">
+        <span>Minha rede não tem senha (rede aberta)</span>
+      </label>
+
+      <div class="field">
+        <label for="negocio">Nome do seu negócio <span style="font-weight:500;color:var(--ink-soft)">(opcional)</span></label>
+        <input type="text" id="negocio" value="Lanchonete Boa Praça" autocomplete="off">
+      </div>
+
+      <div class="field" id="campo-logo">
+        <label for="btn-logo">Logo do seu negócio</label>
+        <span class="hint">Aparece grande no topo da placa. Aceita PNG ou JPG. Logo com fundo transparente fica melhor.</span>
+        <div class="logorow" id="logo-livre" hidden>
+          <input type="file" id="logo" accept="image/png,image/jpeg,image/webp" hidden>
+          <button type="button" class="ghost" id="btn-logo">Escolher imagem</button>
+          <span id="logo-nome" class="hint"></span>
+          <button type="button" class="ghost" id="btn-logo-x" hidden>Remover</button>
+        </div>
+        <div class="travada" id="logo-travada">
+          <span class="cadeado">Recurso pago</span>
+          <span>Liberado junto com o download da placa, a partir de R$&nbsp;9,90. <a href="#comprar">Ver os valores</a></span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="titulo">Chamada da placa</label>
+        <input type="text" id="titulo" value="WI-FI GRÁTIS" autocomplete="off">
+      </div>
+
+      <label class="check" for="mostrasenha">
+        <input type="checkbox" id="mostrasenha" checked>
+        <span>Escrever a senha na placa também <span class="hint" style="display:block">Serve pra quem não consegue escanear e prefere digitar.</span></span>
+      </label>
+
+      <div class="field">
+        <label>Cor da placa</label>
+        <div class="cores" id="cores" role="group" aria-label="Cor da placa"></div>
+      </div>
+
+      <details>
+        <summary>Opções avançadas (quase ninguém precisa)</summary>
+        <div class="field">
+          <label for="seg">Tipo de segurança</label>
+          <span class="hint">Deixe em WPA/WPA2 se não souber. É o que quase toda rede usa.</span>
+          <select id="seg">
+            <option value="WPA" selected>WPA / WPA2 / WPA3 (normal)</option>
+            <option value="WEP">WEP (redes muito antigas)</option>
+          </select>
+        </div>
+        <label class="check" for="oculta">
+          <input type="checkbox" id="oculta">
+          <span>Minha rede é oculta (não aparece na lista)</span>
+        </label>
+      </details>
+
+    </div>
+  </div>
+
+  <!-- ============ PRÉVIA ============ -->
+  <div class="col">
+    <div class="preview">
+      <div class="preview-head">
+        <h2>Sua placa</h2>
+        <span class="tag" id="tag-exemplo">exemplo — troque pelos seus dados</span>
+      </div>
+      <div class="placa-box">
+        <img id="saida" alt="Prévia da placa de Wi-Fi" hidden>
+        <div id="vazio">Escreva o nome da sua rede pra placa aparecer aqui.</div>
+        <div class="salvar" id="salvar-box"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<section>
+  <h3>Como funciona na prática</h3>
+  <ol class="passos">
+    <li>
+      <span class="num">PASSO 1</span>
+      <p>Você preenche o <b>nome da rede</b> e a <b>senha</b> aqui em cima. A placa vai se montando sozinha do lado.</p>
+    </li>
+    <li>
+      <span class="num">PASSO 2</span>
+      <p>Testa escaneando a prévia. Funcionou? Libera o download e salva a imagem. Serve em <b>folha A4 comum</b>, na gráfica ou na impressora de casa.</p>
+    </li>
+    <li>
+      <span class="num">PASSO 3</span>
+      <p>Cola na parede ou deixa em cima da mesa. O cliente <b>abre a câmera do celular</b>, aponta pro código e entra na rede.</p>
+    </li>
+  </ol>
+</section>
+
+<div class="venda" id="comprar">
+  <h3>Baixar a sua placa</h3>
+  <p style="margin:0 0 20px;color:var(--ink-soft);font-size:.9375rem;max-width:62ch">A prévia aí em cima sai riscada de propósito, pra você conferir se o código funciona antes de pagar. <b style="color:var(--ink)">Escaneia com o celular e testa.</b> Gostou? Escolha como quer baixar — o pagamento é pelo cartão ou Pix, direto com a InfinitePay, e a placa libera sozinha assim que você voltar pro site:</p>
+
+  <div class="planos">
+    <div class="plano">
+      <span class="preco" id="preco-basico">R$ 9,90</span>
+      <p class="plano-nome">Com a minha assinatura</p>
+      <ul class="plano-itens">
+        <li>Placa limpa, sem riscado</li>
+        <li>Logo do seu negócio</li>
+        <li>Uma linha discreta no rodapé dizendo onde foi feita</li>
+      </ul>
+      <button type="button" class="botao-plano secundario" id="btn-basico" data-tier="basico">Quero por R$ 9,90</button>
+    </div>
+
+    <div class="plano destaque">
+      <span class="selo">Mais pedido</span>
+      <span class="preco" id="preco-limpo">R$ 19,90</span>
+      <p class="plano-nome">Totalmente limpa</p>
+      <ul class="plano-itens">
+        <li>Placa limpa, sem riscado</li>
+        <li>Logo do seu negócio</li>
+        <li><b>Sem assinatura nenhuma</b>, só a sua marca</li>
+      </ul>
+      <button type="button" class="botao-plano" id="btn-limpo" data-tier="limpo">Quero por R$ 19,90</button>
+    </div>
+  </div>
+
+  <p class="preco-sub" style="margin:18px 0 0">Pagamento único nos dois. Não é mensalidade, não vence, e você pode montar quantas placas quiser depois.</p>
+
+  <div class="status-pagamento" id="status-pagamento" hidden></div>
+  <p class="suporte" id="suporte" hidden></p>
+</div>
+
+<div class="liberado" id="box-liberado" hidden>
+  <h3>Liberado</h3>
+  <p id="texto-liberado">Pronto.</p>
+</div>
+
+<section>
+  <h3>Funciona em qualquer celular?</h3>
+  <p class="nota">Funciona na <b>câmera normal</b> do iPhone e dos Android de hoje em dia, sem precisar instalar nada. Em aparelhos bem antigos pode ser que o cliente precise de um leitor de QR. Por isso vale deixar marcada a opção de <b>escrever a senha na placa</b>: quem não conseguir escanear, digita.</p>
+</section>
+
+<section>
+  <h3>E a minha senha, fica guardada onde?</h3>
+  <p class="nota">Em lugar nenhum. <b>Nada do que você digita sai do seu aparelho.</b> A placa é montada aqui dentro do próprio navegador. Não tem cadastro, não tem login, e eu não recebo nem vejo o nome da sua rede nem a sua senha.</p>
+</section>
+
+<div class="apoio">
+  <h3>Sem cadastro e sem mensalidade</h3>
+  <p class="nota" style="border-color:var(--accent)">Não precisa criar conta nem deixar e-mail. Você testa antes de pagar, e paga <b>uma vez só</b>. E o código da sua placa <b>não expira</b>: tem site por aí que gera um QR que para de funcionar quando você cancela a assinatura mensal. Aqui o código é fixo. Imprimiu, está valendo pra sempre.</p>
+</div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ==========================================================
+     CONFIGURAÇÃO
+     ========================================================== */
+  var CONFIG = {
+    // Endereço do site. Deixe vazio que ele se descobre sozinho
+    // pelo endereço onde estiver hospedado.
+    site: '',
+
+    // Preços — têm que bater com os valores no servidor
+    // (netlify/functions/create-link.js), é lá que valem de verdade.
+    precoBasico: 'R$ 9,90',
+    precoLimpo:  'R$ 19,90',
+
+    // Opcional: seu WhatsApp (55 + DDD + número, só dígitos) pra quem
+    // tiver algum problema com o pagamento. Deixe vazio pra não mostrar.
+    whatsapp: ''
+  };
+  /* ========================================================== */
+
+  /* se o site não foi preenchido, usa o endereço onde a página está */
+  if(!CONFIG.site){
+    var h = (location.hostname || '').replace(/^www\./, '');
+    CONFIG.site = (h && h.indexOf('.') > 0) ? h : 'placadewifi.com.br';
+  }
+
+  var MODELOS = {
+    branco: {bg:'#ffffff', ink:'#111820', soft:'#5d6a78', card:'#ffffff', qr:'#111820', borda:'#e4e8ed', mostra:'#ffffff'},
+    azul:   {bg:'#133a8f', ink:'#ffffff', soft:'#bdccf2', card:'#ffffff', qr:'#102a63', borda:'rgba(255,255,255,.26)', mostra:'#133a8f'},
+    verde:  {bg:'#0b5c3f', ink:'#ffffff', soft:'#a9d9c5', card:'#ffffff', qr:'#0a4430', borda:'rgba(255,255,255,.26)', mostra:'#0b5c3f'},
+    vinho:  {bg:'#7a1530', ink:'#ffffff', soft:'#edb9c6', card:'#ffffff', qr:'#5e0f24', borda:'rgba(255,255,255,.26)', mostra:'#7a1530'},
+    preto:  {bg:'#15191e', ink:'#ffffff', soft:'#9ba5b1', card:'#ffffff', qr:'#15191e', borda:'rgba(255,255,255,.2)',  mostra:'#15191e'}
+  };
+  var ORDEM = ['branco','azul','verde','vinho','preto'];
+  var modelo = 'branco';
+
+  var el = {
+    ssid: document.getElementById('ssid'),
+    senha: document.getElementById('senha'),
+    ver: document.getElementById('ver'),
+    aberta: document.getElementById('aberta'),
+    campoSenha: document.getElementById('campo-senha'),
+    negocio: document.getElementById('negocio'),
+    titulo: document.getElementById('titulo'),
+    mostraSenha: document.getElementById('mostrasenha'),
+    seg: document.getElementById('seg'),
+    oculta: document.getElementById('oculta'),
+    cores: document.getElementById('cores'),
+    saida: document.getElementById('saida'),
+    vazio: document.getElementById('vazio'),
+    salvarBox: document.getElementById('salvar-box'),
+    tagExemplo: document.getElementById('tag-exemplo'),
+    logo: document.getElementById('logo'),
+    btnLogo: document.getElementById('btn-logo'),
+    btnLogoX: document.getElementById('btn-logo-x'),
+    logoNome: document.getElementById('logo-nome'),
+    logoLivre: document.getElementById('logo-livre'),
+    logoTravada: document.getElementById('logo-travada'),
+    boxComprar: document.getElementById('comprar'),
+    boxLiberado: document.getElementById('box-liberado'),
+    textoLiberado: document.getElementById('texto-liberado'),
+    btnBasico: document.getElementById('btn-basico'),
+    btnLimpo: document.getElementById('btn-limpo'),
+    precoBasico: document.getElementById('preco-basico'),
+    precoLimpo: document.getElementById('preco-limpo'),
+    statusPagamento: document.getElementById('status-pagamento'),
+    suporte: document.getElementById('suporte')
+  };
+
+  el.precoBasico.textContent = CONFIG.precoBasico;
+  el.precoLimpo.textContent = CONFIG.precoLimpo;
+
+  if(CONFIG.whatsapp){
+    el.suporte.hidden = false;
+    el.suporte.innerHTML = 'Pagou e não liberou? <a href="https://wa.me/' + CONFIG.whatsapp +
+      '?text=' + encodeURIComponent('Oi! Paguei a placa de Wi-Fi e não liberou sozinha.') +
+      '" target="_blank" rel="noopener">me chama no WhatsApp</a> que eu resolvo na mão.';
+  }
+
+  /* ---------- liberação ----------
+     modo 'previa'  = marca d'água, não serve pra imprimir
+     modo 'basico'  = limpa, com a assinatura do site no rodapé
+     modo 'limpo'   = limpa, sem nada
+     A liberação é conferida direto com a InfinitePay (servidor), nunca
+     decidida só pelo navegador.                                       */
+  var CHAVE_MODO = 'placawifi_modo';
+  var CHAVE_RASCUNHO = 'placawifi_rascunho';
+  var modo = 'previa';
+  var logoImg = null;
+  var pago = function(){ return modo !== 'previa'; };
+
+  function aplicarEstado(){
+    var p = pago();
+    el.logoLivre.hidden = !p;
+    el.logoTravada.hidden = p;
+    el.boxComprar.hidden = p;
+    el.boxLiberado.hidden = !p;
+    el.salvarBox.innerHTML = p
+      ? '<b>Pra guardar a placa:</b> no celular, segure o dedo na imagem e toque em <b>Salvar imagem</b>. No computador, clique com o botão direito e escolha <b>Salvar imagem como</b>. Depois é só mandar imprimir.'
+      : '<b>Essa é a prévia.</b> O código já funciona de verdade: aponte a câmera do seu celular aí na imagem e veja ele conectar. Pra baixar sem o riscado, <a href="#comprar" style="color:var(--accent);font-weight:600">veja os valores aqui embaixo</a>.';
+    if(p){
+      el.textoLiberado.textContent = modo === 'limpo'
+        ? 'Tudo liberado: a logo está disponível e a placa sai sem marca nenhuma. Fica salvo nesse aparelho, pode voltar quando quiser.'
+        : 'Logo liberada e marca d’água removida. A placa sai com a assinatura discreta do site no rodapé. Fica salvo nesse aparelho.';
+    }
+  }
+
+  function liberar(tier, guardar){
+    if(tier !== 'basico' && tier !== 'limpo') return false;
+    modo = tier;
+    if(guardar){
+      try{ localStorage.setItem(CHAVE_MODO, tier); }catch(e){}
+    }
+    return true;
+  }
+
+  function mostrarStatus(texto, tipo){
+    el.statusPagamento.hidden = !texto;
+    el.statusPagamento.className = 'status-pagamento' + (tipo ? ' ' + tipo : '');
+    el.statusPagamento.innerHTML = texto || '';
+  }
+
+  /* ---------- rascunho do formulário (sobrevive à ida e volta no pagamento) ---------- */
+  function salvarRascunho(){
+    try{
+      localStorage.setItem(CHAVE_RASCUNHO, JSON.stringify({
+        ssid: el.ssid.value, senha: el.senha.value, aberta: el.aberta.checked,
+        negocio: el.negocio.value, titulo: el.titulo.value,
+        mostraSenha: el.mostraSenha.checked, seg: el.seg.value, oculta: el.oculta.checked,
+        modelo: modelo
+      }));
+    }catch(e){}
+  }
+  function restaurarRascunho(){
+    try{
+      var r = localStorage.getItem(CHAVE_RASCUNHO);
+      if(!r) return;
+      var d = JSON.parse(r);
+      if(typeof d.ssid === 'string') el.ssid.value = d.ssid;
+      if(typeof d.senha === 'string') el.senha.value = d.senha;
+      if(typeof d.aberta === 'boolean'){ el.aberta.checked = d.aberta; el.campoSenha.hidden = d.aberta; }
+      if(typeof d.negocio === 'string') el.negocio.value = d.negocio;
+      if(typeof d.titulo === 'string') el.titulo.value = d.titulo;
+      if(typeof d.mostraSenha === 'boolean') el.mostraSenha.checked = d.mostraSenha;
+      if(typeof d.seg === 'string') el.seg.value = d.seg;
+      if(typeof d.oculta === 'boolean') el.oculta.checked = d.oculta;
+      if(typeof d.modelo === 'string' && MODELOS[d.modelo]) modelo = d.modelo;
+    }catch(e){}
+  }
+
+  /* ---------- pagamento (InfinitePay, conferido no servidor) ---------- */
+  function iniciarPagamento(tier){
+    var botao = tier === 'limpo' ? el.btnLimpo : el.btnBasico;
+    var outro = tier === 'limpo' ? el.btnBasico : el.btnLimpo;
+    botao.disabled = true;
+    outro.disabled = true;
+    var textoOriginal = botao.textContent;
+    botao.textContent = 'Gerando link de pagamento…';
+    mostrarStatus('', '');
+
+    salvarRascunho();
+
+    fetch('/.netlify/functions/create-link', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tier: tier, origin: location.origin })
+    }).then(function(r){
+      return r.json().then(function(data){ return { ok: r.ok, data: data }; });
+    }).then(function(res){
+      if(!res.ok || !res.data || !res.data.url){
+        throw new Error((res.data && res.data.error) || 'Sem resposta do servidor');
+      }
+      location.href = res.data.url;
+    }).catch(function(err){
+      botao.disabled = false;
+      outro.disabled = false;
+      botao.textContent = textoOriginal;
+      mostrarStatus('Não consegui gerar o link de pagamento agora. Tenta de novo em alguns segundos.' + (CONFIG.whatsapp ? '' : ''), 'erro');
+      console.error('create-link falhou:', err);
+    });
+  }
+
+  el.btnBasico.addEventListener('click', function(){ iniciarPagamento('basico'); });
+  el.btnLimpo.addEventListener('click', function(){ iniciarPagamento('limpo'); });
+
+  /* ---------- conferindo o retorno da InfinitePay ---------- */
+  function conferirRetornoPagamento(){
+    var qs = new URLSearchParams(location.search);
+    var order_nsu = qs.get('order_nsu');
+    var transaction_nsu = qs.get('transaction_nsu');
+    var slug = qs.get('slug');
+    if(!order_nsu && !transaction_nsu && !slug) return false;
+
+    /* limpa a URL pra não ficar conferindo de novo se a pessoa atualizar */
+    try{ history.replaceState(null, '', location.pathname); }catch(e){}
+
+    mostrarStatus('Confirmando seu pagamento com a InfinitePay, só um instante…', '');
+    var params = new URLSearchParams();
+    if(order_nsu) params.set('order_nsu', order_nsu);
+    if(transaction_nsu) params.set('transaction_nsu', transaction_nsu);
+    if(slug) params.set('slug', slug);
+
+    fetch('/.netlify/functions/check-payment?' + params.toString())
+      .then(function(r){ return r.json().then(function(data){ return { ok: r.ok, data: data }; }); })
+      .then(function(res){
+        if(res.ok && res.data && res.data.paid && res.data.tier){
+          liberar(res.data.tier, true);
+          aplicarEstado();
+          render();
+          mostrarStatus('Pagamento confirmado! Sua placa já liberou aí embaixo.', 'ok');
+          if(el.boxLiberado.scrollIntoView) el.boxLiberado.scrollIntoView({behavior:'smooth', block:'start'});
+        } else {
+          mostrarStatus('Ainda não encontrei a confirmação desse pagamento. Se você acabou de pagar, espera alguns segundos e atualiza a página — se continuar assim, me chama.' , 'erro');
+        }
+      })
+      .catch(function(err){
+        mostrarStatus('Não consegui confirmar o pagamento agora. Atualiza a página em alguns segundos — se continuar, me chama.', 'erro');
+        console.error('check-payment falhou:', err);
+      });
+    return true;
+  }
+
+  /* ---------- logo ---------- */
+  el.btnLogo.addEventListener('click', function(){ el.logo.click(); });
+
+  el.logo.addEventListener('change', function(){
+    var f = el.logo.files && el.logo.files[0];
+    if(!f) return;
+    var leitor = new FileReader();
+    leitor.onload = function(ev){
+      var img = new Image();
+      img.onload = function(){
+        logoImg = img;
+        el.logoNome.textContent = f.name;
+        el.btnLogoX.hidden = false;
+        render();
+      };
+      img.onerror = function(){
+        el.logoNome.textContent = 'Não consegui abrir essa imagem. Tente um PNG ou JPG.';
+      };
+      img.src = ev.target.result;
+    };
+    leitor.readAsDataURL(f);
+  });
+
+  el.btnLogoX.addEventListener('click', function(){
+    logoImg = null;
+    el.logo.value = '';
+    el.logoNome.textContent = '';
+    el.btnLogoX.hidden = true;
+    render();
+  });
+
+  /* ---------- botões de cor ---------- */
+  ORDEM.forEach(function(nome){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cor';
+    b.style.background = MODELOS[nome].mostra;
+    b.setAttribute('aria-pressed', nome === modelo ? 'true' : 'false');
+    b.setAttribute('aria-label', 'Cor ' + nome);
+    b.addEventListener('click', function(){
+      modelo = nome;
+      Array.prototype.forEach.call(el.cores.children, function(o){
+        o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+      });
+      render();
+    });
+    el.cores.appendChild(b);
+  });
+
+  /* ---------- payload Wi-Fi ---------- */
+  function esc(s){
+    return String(s).replace(/([\\;,:"])/g, '\\$1');
+  }
+  function payload(){
+    var ssid = el.ssid.value.trim();
+    if(!ssid) return null;
+    var aberta = el.aberta.checked;
+    var p = 'WIFI:T:' + (aberta ? 'nopass' : el.seg.value) + ';S:' + esc(ssid) + ';';
+    if(!aberta) p += 'P:' + esc(el.senha.value) + ';';
+    if(el.oculta.checked) p += 'H:true;';
+    return p + ';';
+  }
+
+  /* ---------- helpers de canvas ---------- */
+  var W = 1050, H = 1485;
+  var cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  var ctx = cv.getContext('2d');
+
+  function roundRect(x, y, w, h, r){
+    ctx.beginPath();
+    if(ctx.roundRect){ ctx.roundRect(x, y, w, h, r); return; }
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  /* desenha texto com espaçamento entre letras, centralizado em cx */
+  function tracked(txt, cx, y, sp){
+    var chars = String(txt).split('');
+    var total = 0, i;
+    for(i = 0; i < chars.length; i++) total += ctx.measureText(chars[i]).width + sp;
+    total -= sp;
+    var x = cx - total / 2;
+    var save = ctx.textAlign;
+    ctx.textAlign = 'left';
+    for(i = 0; i < chars.length; i++){
+      ctx.fillText(chars[i], x, y);
+      x += ctx.measureText(chars[i]).width + sp;
+    }
+    ctx.textAlign = save;
+  }
+
+  /* quebra texto em linhas que caibam em maxW */
+  function quebrar(txt, maxW){
+    var palavras = String(txt).split(/\s+/);
+    var linhas = [], atual = '';
+    for(var i = 0; i < palavras.length; i++){
+      var teste = atual ? atual + ' ' + palavras[i] : palavras[i];
+      if(ctx.measureText(teste).width > maxW && atual){
+        linhas.push(atual);
+        atual = palavras[i];
+      } else {
+        atual = teste;
+      }
+    }
+    if(atual) linhas.push(atual);
+    return linhas;
+  }
+
+  /* encolhe a fonte até o texto caber em uma linha */
+  function ajustar(txt, maxW, peso, tamanho, familia){
+    var t = tamanho;
+    while(t > 18){
+      ctx.font = peso + ' ' + t + 'px ' + familia;
+      if(ctx.measureText(txt).width <= maxW) break;
+      t -= 2;
+    }
+    return t;
+  }
+
+  /* ---------- desenho da placa ----------
+     Duas passadas: a primeira mede a altura do conteúdo sem pintar,
+     a segunda desenha já centralizado no espaço disponível.          */
+  var qrAtual = null;
+  var ultimoCard = null;
+
+  /* o card é repintado depois da marca d'água, pra deixar o QR legível na prévia */
+  function pintarCard(m, cardX, cardY, cardW){
+    var margem = 36 * (cardW / 640);
+    ctx.fillStyle = m.card;
+    roundRect(cardX, cardY, cardW, cardW, 26);
+    ctx.fill();
+    if(modelo === 'branco'){
+      ctx.strokeStyle = m.borda;
+      ctx.lineWidth = 3;
+      roundRect(cardX, cardY, cardW, cardW, 26);
+      ctx.stroke();
+    }
+    var count = qrAtual.getModuleCount();
+    var cell = (cardW - margem * 2) / count;
+    var qx = cardX + margem;
+    var qy = cardY + margem;
+    ctx.fillStyle = m.qr;
+    for(var r = 0; r < count; r++){
+      for(var c = 0; c < count; c++){
+        if(qrAtual.isDark(r, c)){
+          ctx.fillRect(qx + c * cell, qy + r * cell, cell + 0.7, cell + 0.7);
+        }
+      }
+    }
+  }
+
+  function corpo(m, y0, medindo, cardW){
+    var pad = 78;
+    var areaW = W - pad * 2;
+    var cx = W / 2;
+    var y = y0;
+    var i, r, c;
+    var fator = cardW / 640;
+
+    /* --- logo --- */
+    if(pago() && logoImg){
+      var maxH = 158 * fator, maxW = areaW - 60;
+      var esc1 = Math.min(maxW / logoImg.naturalWidth, maxH / logoImg.naturalHeight);
+      var lw = logoImg.naturalWidth * esc1;
+      var lh = logoImg.naturalHeight * esc1;
+      if(!medindo) ctx.drawImage(logoImg, cx - lw / 2, y, lw, lh);
+      y += lh + 32;
+    }
+
+    /* --- nome do negócio --- */
+    var negocio = el.negocio.value.trim();
+    if(negocio){
+      var alvo = negocio.toUpperCase();
+      var tn = ajustar(alvo, areaW - 90, '600', 34, 'Archivo, sans-serif');
+      ctx.font = '600 ' + tn + 'px Archivo, sans-serif';
+      ctx.fillStyle = m.soft;
+      y += tn;
+      if(!medindo) tracked(alvo, cx, y, 5);
+      y += 40;
+    }
+
+    /* --- chamada --- */
+    var titulo = el.titulo.value.trim();
+    if(titulo){
+      var alvoT = titulo.toUpperCase();
+      var tt = 92;
+      ctx.font = '800 ' + tt + 'px Archivo, sans-serif';
+      var linhas = quebrar(alvoT, areaW);
+      while(linhas.length > 2 && tt > 44){
+        tt -= 6;
+        ctx.font = '800 ' + tt + 'px Archivo, sans-serif';
+        linhas = quebrar(alvoT, areaW);
+      }
+      if(linhas.length === 1){
+        tt = ajustar(linhas[0], areaW, '800', tt, 'Archivo, sans-serif');
+        ctx.font = '800 ' + tt + 'px Archivo, sans-serif';
+      }
+      ctx.fillStyle = m.ink;
+      for(i = 0; i < linhas.length; i++){
+        y += tt * 0.92;
+        if(!medindo) ctx.fillText(linhas[i], cx, y);
+      }
+      y += 52;
+    }
+
+    /* --- card do QR --- */
+    var cardX = cx - cardW / 2;
+    var cardY = y;
+    if(!medindo){
+      ultimoCard = {x: cardX, y: cardY, w: cardW};
+      pintarCard(m, cardX, cardY, cardW);
+    }
+    y = cardY + cardW + 56;
+
+    /* --- dados da rede --- */
+    var aberta = el.aberta.checked;
+
+    ctx.font = '600 27px Archivo, sans-serif';
+    ctx.fillStyle = m.soft;
+    y += 27;
+    if(!medindo) tracked('REDE', cx, y, 4);
+    y += 20;
+
+    var ssid = el.ssid.value.trim();
+    var ts = ajustar(ssid, areaW, '700', 50, 'Archivo, sans-serif');
+    ctx.font = '700 ' + ts + 'px Archivo, sans-serif';
+    ctx.fillStyle = m.ink;
+    y += ts;
+    if(!medindo) ctx.fillText(ssid, cx, y);
+
+    if(!aberta && el.mostraSenha.checked && el.senha.value){
+      y += 44;
+      ctx.font = '600 27px Archivo, sans-serif';
+      ctx.fillStyle = m.soft;
+      y += 27;
+      if(!medindo) tracked('SENHA', cx, y, 4);
+      y += 20;
+      var sp = el.senha.value;
+      var tp = ajustar(sp, areaW, '700', 50, 'Archivo, sans-serif');
+      ctx.font = '700 ' + tp + 'px Archivo, sans-serif';
+      ctx.fillStyle = m.ink;
+      y += tp;
+      if(!medindo) ctx.fillText(sp, cx, y);
+    }
+    if(aberta){
+      y += 44;
+      ctx.font = '500 30px "IBM Plex Sans", sans-serif';
+      ctx.fillStyle = m.soft;
+      y += 30;
+      if(!medindo) ctx.fillText('Rede aberta, sem senha', cx, y);
+    }
+    return y;
+  }
+
+  function desenhar(qr){
+    qrAtual = qr;
+    var m = MODELOS[modelo];
+    var cx = W / 2;
+    var TOPO = 100;
+    var BASE = H - 165;
+
+    ctx.fillStyle = m.bg;
+    ctx.fillRect(0, 0, W, H);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+
+    /* o QR encolhe até o conteúdo caber acima do rodapé */
+    var cardW = 640;
+    var fim = corpo(m, TOPO, true, cardW);
+    var voltas = 0;
+    while(fim > BASE && cardW > 400 && voltas < 24){
+      cardW = Math.max(400, cardW - (fim - BASE) - 4);
+      fim = corpo(m, TOPO, true, cardW);
+      voltas++;
+    }
+    var folga = Math.max(0, ((BASE - TOPO) - (fim - TOPO)) / 2);
+    corpo(m, TOPO + folga, false, cardW);
+
+    ctx.fillStyle = m.soft;
+    ctx.font = '500 30px "IBM Plex Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Aponte a câmera do celular para o código', cx, modo === 'limpo' ? H - 86 : H - 100);
+
+    /* assinatura: na prévia e no plano básico */
+    if(modo !== 'limpo'){
+      ctx.globalAlpha = 0.5;
+      ctx.font = '400 21px "IBM Plex Sans", sans-serif';
+      ctx.fillText('feito em ' + CONFIG.site, cx, H - 56);
+      ctx.globalAlpha = 1;
+    }
+
+    /* marca d'água: só na prévia, pra não servir impressa */
+    if(modo === 'previa'){
+      ctx.save();
+      ctx.translate(W / 2, H / 2);
+      ctx.rotate(-Math.PI / 6);
+      ctx.globalAlpha = 0.16;
+      ctx.fillStyle = m.ink;
+      ctx.font = '800 44px Archivo, sans-serif';
+      ctx.textAlign = 'center';
+      var selo = 'PRÉVIA  ·  ' + CONFIG.site.toUpperCase() + '  ·  ';
+      var passo = ctx.measureText(selo).width;
+      for(var ly = -H; ly < H; ly += 132){
+        for(var lx = -W; lx < W * 1.3; lx += passo){
+          ctx.fillText(selo, lx, ly);
+        }
+      }
+      ctx.restore();
+      ctx.globalAlpha = 1;
+      /* QR volta limpo por cima, pra pessoa conseguir testar antes de pagar */
+      if(ultimoCard) pintarCard(m, ultimoCard.x, ultimoCard.y, ultimoCard.w);
+    }
+  }
+
+  /* ---------- render ---------- */
+  function render(){
+    var dados = payload();
+    if(!dados){
+      el.saida.hidden = true;
+      el.vazio.hidden = false;
+      el.salvarBox.hidden = true;
+      return;
+    }
+    var qr;
+    try{
+      qr = qrcode(0, 'M');
+      qr.addData(dados);
+      qr.make();
+    }catch(e){
+      el.saida.hidden = true;
+      el.vazio.hidden = false;
+      el.vazio.textContent = 'Não consegui montar a placa agora. Confira se o nome da rede e a senha estão certos, ou atualize a página.';
+      el.salvarBox.hidden = true;
+      return;
+    }
+    desenhar(qr);
+    el.saida.src = cv.toDataURL('image/png');
+    el.saida.hidden = false;
+    el.vazio.hidden = true;
+    el.salvarBox.hidden = false;
+  }
+
+  /* ---------- eventos ---------- */
+  function liga(node, evt){
+    node.addEventListener(evt, function(){
+      el.tagExemplo.hidden = true;
+      render();
+    });
+  }
+  ['ssid','senha','negocio','titulo'].forEach(function(k){ liga(el[k], 'input'); });
+  ['mostraSenha','oculta'].forEach(function(k){ liga(el[k], 'change'); });
+  liga(el.seg, 'change');
+
+  el.aberta.addEventListener('change', function(){
+    el.campoSenha.hidden = el.aberta.checked;
+    el.tagExemplo.hidden = true;
+    render();
+  });
+
+  el.ver.addEventListener('click', function(){
+    var escondido = el.senha.type === 'password';
+    el.senha.type = escondido ? 'text' : 'password';
+    el.ver.textContent = escondido ? 'Ocultar' : 'Mostrar';
+  });
+
+  /* ---------- primeira renderização ---------- */
+  function iniciar(){
+    restaurarRascunho();
+    Array.prototype.forEach.call(el.cores.children, function(o, i){
+      o.setAttribute('aria-pressed', ORDEM[i] === modelo ? 'true' : 'false');
+    });
+    if(el.ssid.value.trim() || el.negocio.value.trim()) el.tagExemplo.hidden = true;
+
+    /* restaura liberação já confirmada nesse navegador */
+    try{
+      var salvo = localStorage.getItem(CHAVE_MODO);
+      if(salvo) liberar(salvo, false);
+    }catch(e){}
+    aplicarEstado();
+    render();
+
+    /* se estamos voltando da InfinitePay, confere o pagamento */
+    conferirRetornoPagamento();
+  }
+  if(document.fonts && document.fonts.load){
+    Promise.all([
+      document.fonts.load('800 92px Archivo'),
+      document.fonts.load('700 50px Archivo'),
+      document.fonts.load('600 27px Archivo'),
+      document.fonts.load('500 30px "IBM Plex Sans"')
+    ]).then(iniciar, iniciar);
+  } else {
+    iniciar();
+  }
+})();
+</script>
+
+</body></html>
