@@ -403,6 +403,38 @@ h3{
 }
 .liberado h3{margin:0 0 6px;color:var(--ok)}
 .liberado p{margin:0;color:var(--ink-soft);font-size:.9375rem}
+.destaque-sempre{display:block;margin-top:6px;font-weight:600;color:var(--ink)}
+
+.destaque-pagamento{
+  background:var(--accent-soft);
+  border-radius:10px;
+  padding:14px 16px;
+  margin:0 0 18px;
+  font-size:.9375rem;
+  color:var(--ink);
+  line-height:1.5;
+}
+.destaque-pagamento b{color:var(--accent)}
+
+.aviso-nudge{
+  margin-top:14px;
+  padding:12px 14px;
+  background:var(--accent-soft);
+  border-radius:9px;
+  font-size:.875rem;
+  color:var(--ink);
+  line-height:1.5;
+}
+.aviso-nudge a{color:var(--accent);font-weight:600}
+
+.apoio-voluntario{
+  margin-top:20px;
+  padding-top:18px;
+  border-top:1px solid var(--line);
+}
+.liberado .apoio-titulo{margin:0 0 12px;font-size:.875rem}
+.botoes-doacao{display:flex;gap:10px;flex-wrap:wrap}
+.botoes-doacao .botao-plano{width:auto;flex:1 1 130px;margin-top:0;padding:10px 14px;font-size:.8125rem}
 
 @media (prefers-reduced-motion: reduce){
   *{transition:none!important;animation:none!important}
@@ -450,7 +482,7 @@ h3{
 
       <div class="field" id="campo-logo">
         <label for="btn-logo">Logo do seu negócio</label>
-        <span class="hint">Aparece grande no topo da placa e também centralizada dentro do QR code. Aceita PNG ou JPG. Logo com fundo transparente fica melhor.</span>
+        <span class="hint">Aparece centralizada dentro do próprio QR code. Aceita PNG ou JPG. Logo com fundo transparente fica melhor.</span>
         <div class="logorow" id="logo-livre" hidden>
           <input type="file" id="logo" accept="image/png,image/jpeg,image/webp" hidden>
           <button type="button" class="ghost" id="btn-logo">Escolher imagem</button>
@@ -535,6 +567,9 @@ h3{
 
 <div class="venda" id="comprar">
   <h3>Baixar a sua placa</h3>
+
+  <p class="destaque-pagamento">💳 <b>Pague uma vez, use pra sempre.</b> Diferente de assinatura: é um pagamento único, e depois você pode gerar quantas placas quiser — trocar rede, senha, cor, negócio — sem pagar de novo e sem vencimento.</p>
+
   <p style="margin:0 0 20px;color:var(--ink-soft);font-size:.9375rem;max-width:62ch">A prévia aí em cima sai riscada de propósito, pra você conferir se o código funciona antes de pagar. <b style="color:var(--ink)">Escaneia com o celular e testa.</b> Gostou? Escolha como quer baixar — o pagamento é pelo cartão ou Pix, direto com a InfinitePay, e a placa libera sozinha assim que você voltar pro site:</p>
 
   <div class="planos">
@@ -546,7 +581,7 @@ h3{
         <li>Logo do seu negócio</li>
         <li>Uma linha discreta no rodapé dizendo onde foi feita</li>
       </ul>
-      <button type="button" class="botao-plano secundario" id="btn-basico" data-tier="basico">Quero por R$ 9,90</button>
+      <button type="button" class="botao-plano secundario botao-pagamento" id="btn-basico" data-tier="basico">Quero por R$ 9,90</button>
     </div>
 
     <div class="plano destaque">
@@ -558,19 +593,28 @@ h3{
         <li>Logo do seu negócio</li>
         <li><b>Sem assinatura nenhuma</b>, só a sua marca</li>
       </ul>
-      <button type="button" class="botao-plano" id="btn-limpo" data-tier="limpo">Quero por R$ 19,90</button>
+      <button type="button" class="botao-plano botao-pagamento" id="btn-limpo" data-tier="limpo">Quero por R$ 19,90</button>
     </div>
   </div>
-
-  <p class="preco-sub" style="margin:18px 0 0">Pagamento único nos dois. Não é mensalidade, não vence, e você pode montar quantas placas quiser depois.</p>
 
   <div class="status-pagamento" id="status-pagamento" hidden></div>
   <p class="suporte" id="suporte" hidden></p>
 </div>
 
 <div class="liberado" id="box-liberado" hidden>
-  <h3>Liberado</h3>
+  <h3>Liberado pra sempre</h3>
   <p id="texto-liberado">Pronto.</p>
+
+  <div class="aviso-nudge" id="aviso-negocio" hidden></div>
+
+  <div class="apoio-voluntario" id="apoio-voluntario">
+    <p class="apoio-titulo">Já liberado: gere quantas placas quiser a partir de agora, sem pagar de novo — pra sempre. Se achar justo, pode deixar um apoio:</p>
+    <div class="botoes-doacao">
+      <button type="button" class="botao-plano secundario botao-pagamento" data-tier="doacao5">Apoiar com R$ 5</button>
+      <button type="button" class="botao-plano secundario botao-pagamento" data-tier="doacao10">Apoiar com R$ 10</button>
+      <button type="button" class="botao-plano secundario botao-pagamento" data-tier="doacao20">Apoiar com R$ 20</button>
+    </div>
+  </div>
 </div>
 
 <section>
@@ -654,8 +698,7 @@ h3{
     boxComprar: document.getElementById('comprar'),
     boxLiberado: document.getElementById('box-liberado'),
     textoLiberado: document.getElementById('texto-liberado'),
-    btnBasico: document.getElementById('btn-basico'),
-    btnLimpo: document.getElementById('btn-limpo'),
+    avisoNegocio: document.getElementById('aviso-negocio'),
     btnBaixar: document.getElementById('btn-baixar'),
     precoBasico: document.getElementById('preco-basico'),
     precoLimpo: document.getElementById('preco-limpo'),
@@ -681,6 +724,7 @@ h3{
      decidida só pelo navegador.                                       */
   var CHAVE_MODO = 'placawifi_modo';
   var CHAVE_RASCUNHO = 'placawifi_rascunho';
+  var CHAVE_NEGOCIO = 'placawifi_negocio_pago';
   var modo = 'previa';
   var logoImg = null;
   var pago = function(){ return modo !== 'previa'; };
@@ -693,12 +737,13 @@ h3{
     el.boxLiberado.hidden = !p;
     el.btnBaixar.hidden = !p || el.saida.hidden;
     el.salvarBox.innerHTML = p
-      ? 'Se o download não começar sozinho (acontece em alguns iPhones), a imagem abre numa aba nova — é só tocar em <b>compartilhar</b> e depois em <b>salvar foto</b>.'
+      ? '<b>Prontinho!</b> Depois de baixar: abre o arquivo e manda imprimir numa folha A4 (impressora de casa ou gráfica), e cola onde o cliente for ver. Se o download não começar sozinho (acontece em alguns iPhones), a imagem abre numa aba nova — é só tocar em <b>compartilhar</b> e depois em <b>salvar foto</b>.'
       : '<b>Essa é a prévia.</b> O código já funciona de verdade: aponte a câmera do seu celular aí na imagem e veja ele conectar. Pra baixar sem o riscado, <a href="#comprar" style="color:var(--accent);font-weight:600">veja os valores aqui embaixo</a>.';
     if(p){
-      el.textoLiberado.textContent = modo === 'limpo'
-        ? 'Tudo liberado: a logo está disponível e a placa sai sem marca nenhuma. Fica salvo nesse aparelho, pode voltar quando quiser.'
-        : 'Logo liberada e marca d’água removida. A placa sai com a assinatura discreta do site no rodapé. Fica salvo nesse aparelho.';
+      el.textoLiberado.innerHTML = (modo === 'limpo'
+        ? 'Tudo liberado: a logo está disponível e a placa sai sem marca nenhuma.'
+        : 'Logo liberada e marca d’água removida. A placa sai com a assinatura discreta do site no rodapé.')
+        + ' <span class="destaque-sempre">Fica valendo pra sempre nesse aparelho — gere quantas placas quiser, quando quiser, sem pagar de novo.</span>';
     }
   }
 
@@ -706,7 +751,10 @@ h3{
     if(tier !== 'basico' && tier !== 'limpo') return false;
     modo = tier;
     if(guardar){
-      try{ localStorage.setItem(CHAVE_MODO, tier); }catch(e){}
+      try{
+        localStorage.setItem(CHAVE_MODO, tier);
+        localStorage.setItem(CHAVE_NEGOCIO, el.negocio.value.trim());
+      }catch(e){}
     }
     return true;
   }
@@ -715,6 +763,69 @@ h3{
     el.statusPagamento.hidden = !texto;
     el.statusPagamento.className = 'status-pagamento' + (tipo ? ' ' + tipo : '');
     el.statusPagamento.innerHTML = texto || '';
+  }
+
+  /* ---------- aviso de "parece outro negócio" ----------
+     Só dispara se o nome mudou MUITO desde que a pessoa liberou a
+     placa (testado com pares de nome reais mais abaixo neste arquivo,
+     nos comentários). Edição pequena, acento, "LTDA" no fim, plural,
+     etc. nunca disparam — isso é proposital, pra não incomodar à toa. */
+  function normalizarNome(s){
+    return (s || '')
+      .toLowerCase()
+      .normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/[^a-z0-9 ]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function distanciaLevenshtein(a, b){
+    var m = a.length, n = b.length;
+    if(m === 0) return n;
+    if(n === 0) return m;
+    var linha = new Array(n + 1);
+    for(var j = 0; j <= n; j++) linha[j] = j;
+    for(var i = 1; i <= m; i++){
+      var anterior = linha[0];
+      linha[0] = i;
+      for(j = 1; j <= n; j++){
+        var temp = linha[j];
+        linha[j] = Math.min(
+          linha[j] + 1,
+          linha[j - 1] + 1,
+          anterior + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1)
+        );
+        anterior = temp;
+      }
+    }
+    return linha[n];
+  }
+
+  function pareceOutroNegocio(nomeAtual, nomeSalvo){
+    var a = normalizarNome(nomeAtual);
+    var b = normalizarNome(nomeSalvo);
+    if(!a || !b) return false;               // um dos dois em branco: não incomoda
+    if(a === b) return false;
+    if(a.indexOf(b) !== -1 || b.indexOf(a) !== -1) return false; // um contém o outro: é edição, não troca
+    var maior = Math.max(a.length, b.length);
+    if(maior < 3) return false;               // nomes curtos demais pra confiar na comparação
+    var parecido = 1 - (distanciaLevenshtein(a, b) / maior);
+    return parecido < 0.45;
+  }
+
+  function atualizarAvisoNegocio(){
+    if(!el.avisoNegocio) return;
+    var mostrar = false;
+    if(pago()){
+      try{
+        var salvo = localStorage.getItem(CHAVE_NEGOCIO);
+        if(salvo && pareceOutroNegocio(el.negocio.value, salvo)) mostrar = true;
+      }catch(e){}
+    }
+    el.avisoNegocio.hidden = !mostrar;
+    if(mostrar){
+      el.avisoNegocio.innerHTML = 'Notei que o nome do negócio mudou bastante desde que você liberou — parece outro estabelecimento. Sem problema nenhum continuar usando assim, mas se for mesmo um negócio diferente, o justo é <a href="#apoio-voluntario">deixar um apoio aqui embaixo</a>.';
+    }
   }
 
   /* ---------- rascunho do formulário (sobrevive à ida e volta no pagamento) ---------- */
@@ -745,14 +856,17 @@ h3{
     }catch(e){}
   }
 
-  /* ---------- pagamento (InfinitePay, conferido no servidor) ---------- */
-  function iniciarPagamento(tier){
-    var botao = tier === 'limpo' ? el.btnLimpo : el.btnBasico;
-    var outro = tier === 'limpo' ? el.btnBasico : el.btnLimpo;
-    botao.disabled = true;
-    outro.disabled = true;
+  /* ---------- pagamento (InfinitePay, conferido no servidor) ----------
+     Os botões de comprar (básico/limpo) e os de apoio/doação usam o
+     mesmo caminho: cada um tem data-tier, e o preço de verdade é
+     decidido no servidor (create-link.js), nunca aqui. */
+  var botoesPagamento = Array.prototype.slice.call(document.querySelectorAll('.botao-pagamento'));
+
+  function iniciarPagamento(tier, botao){
+    var ehDoacao = tier.indexOf('doacao') === 0;
     var textoOriginal = botao.textContent;
-    botao.textContent = 'Gerando link de pagamento…';
+    botoesPagamento.forEach(function(b){ b.disabled = true; });
+    botao.textContent = ehDoacao ? 'Gerando link…' : 'Gerando link de pagamento…';
     mostrarStatus('', '');
 
     salvarRascunho();
@@ -769,16 +883,16 @@ h3{
       }
       location.href = res.data.url;
     }).catch(function(err){
-      botao.disabled = false;
-      outro.disabled = false;
+      botoesPagamento.forEach(function(b){ b.disabled = false; });
       botao.textContent = textoOriginal;
-      mostrarStatus('Não consegui gerar o link de pagamento agora. Tenta de novo em alguns segundos.' + (CONFIG.whatsapp ? '' : ''), 'erro');
+      mostrarStatus('Não consegui gerar o link agora. Tenta de novo em alguns segundos.', 'erro');
       console.error('create-link falhou:', err);
     });
   }
 
-  el.btnBasico.addEventListener('click', function(){ iniciarPagamento('basico'); });
-  el.btnLimpo.addEventListener('click', function(){ iniciarPagamento('limpo'); });
+  botoesPagamento.forEach(function(b){
+    b.addEventListener('click', function(){ iniciarPagamento(b.dataset.tier, b); });
+  });
 
   /* ---------- conferindo o retorno da InfinitePay ---------- */
   function conferirRetornoPagamento(){
@@ -800,11 +914,13 @@ h3{
     fetch('/.netlify/functions/check-payment?' + params.toString())
       .then(function(r){ return r.json().then(function(data){ return { ok: r.ok, data: data }; }); })
       .then(function(res){
-        if(res.ok && res.data && res.data.paid && res.data.tier){
+        if(res.ok && res.data && res.data.paid && res.data.isDonation){
+          mostrarStatus('Recebido, muito obrigado pelo apoio! 💙', 'ok');
+        } else if(res.ok && res.data && res.data.paid && res.data.tier){
           liberar(res.data.tier, true);
           aplicarEstado();
           render();
-          mostrarStatus('Pagamento confirmado! Sua placa já liberou aí embaixo.', 'ok');
+          mostrarStatus('Pagamento confirmado! Sua placa já liberou aí embaixo — pode gerar quantas quiser a partir de agora.', 'ok');
           if(el.boxLiberado.scrollIntoView) el.boxLiberado.scrollIntoView({behavior:'smooth', block:'start'});
         } else {
           mostrarStatus('Ainda não encontrei a confirmação desse pagamento. Se você acabou de pagar, espera alguns segundos e atualiza a página — se continuar assim, me chama.' , 'erro');
@@ -1014,17 +1130,6 @@ h3{
     var cx = W / 2;
     var y = y0;
     var i, r, c;
-    var fator = cardW / 640;
-
-    /* --- logo --- */
-    if(pago() && logoImg){
-      var maxH = 158 * fator, maxW = areaW - 60;
-      var esc1 = Math.min(maxW / logoImg.naturalWidth, maxH / logoImg.naturalHeight);
-      var lw = logoImg.naturalWidth * esc1;
-      var lh = logoImg.naturalHeight * esc1;
-      if(!medindo) ctx.drawImage(logoImg, cx - lw / 2, y, lw, lh);
-      y += lh + 32;
-    }
 
     /* --- nome do negócio --- */
     var negocio = el.negocio.value.trim();
@@ -1173,6 +1278,7 @@ h3{
 
   /* ---------- render ---------- */
   function render(){
+    atualizarAvisoNegocio();
     var dados = payload();
     if(!dados){
       el.saida.hidden = true;
@@ -1237,6 +1343,11 @@ h3{
     try{
       var salvo = localStorage.getItem(CHAVE_MODO);
       if(salvo) liberar(salvo, false);
+      /* quem já tinha liberado antes desse aviso existir: usa o nome
+         atual como ponto de partida, só pra não nascer "diferente" */
+      if(salvo && !localStorage.getItem(CHAVE_NEGOCIO)){
+        localStorage.setItem(CHAVE_NEGOCIO, el.negocio.value.trim());
+      }
     }catch(e){}
     aplicarEstado();
     render();
