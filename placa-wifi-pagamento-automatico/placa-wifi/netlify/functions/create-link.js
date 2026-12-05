@@ -5,10 +5,15 @@
 
 const HANDLE = 'italo-araujo-95e'; // sua InfiniteTag, sem o $
 
-// preço em centavos — tem que bater com o que a payment_check devolve
+// preço em centavos — tem que bater com o que a payment_check devolve.
+// As "doacaoN" não liberam nada sozinhas: são só um apoio voluntário de
+// quem já pagou e quer gerar mais placas (outro negócio, por exemplo).
 const PRECOS = {
-  basico: { preco: 990, descricao: 'Placa de Wi-Fi - com assinatura' },
-  limpo:  { preco: 1990, descricao: 'Placa de Wi-Fi - totalmente limpa' }
+  basico:   { preco: 990,  descricao: 'Placa de Wi-Fi - com assinatura' },
+  limpo:    { preco: 1990, descricao: 'Placa de Wi-Fi - totalmente limpa' },
+  doacao5:  { preco: 500,  descricao: 'Apoio voluntario - Placa de Wi-Fi' },
+  doacao10: { preco: 1000, descricao: 'Apoio voluntario - Placa de Wi-Fi' },
+  doacao20: { preco: 2000, descricao: 'Apoio voluntario - Placa de Wi-Fi' }
 };
 
 exports.handler = async function (event) {
