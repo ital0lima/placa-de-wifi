@@ -5,6 +5,16 @@
 
 const HANDLE = 'italo-araujo-95e'; // sua InfiniteTag, sem o $
 
+// mesmos preços do create-link.js — usados aqui só pra conferir que o
+// valor pago bate com o tier que o order_nsu diz que era.
+const PRECOS = {
+  basico: 990,
+  limpo: 1990,
+  doacao5: 500,
+  doacao10: 1000,
+  doacao20: 2000
+};
+
 exports.handler = async function (event) {
   const params = event.queryStringParameters || {};
   const { order_nsu, transaction_nsu, slug } = params;
@@ -31,8 +41,28 @@ exports.handler = async function (event) {
     const pago = data.success !== false && data.paid === true;
     const valor = typeof data.paid_amount === 'number' ? data.paid_amount : data.amount;
 
+    // O próprio order_nsu diz o que esse link era (ex: "limpo-173..." ou
+    // "doacao10-173..."), porque é a gente mesmo quem gera esse prefixo no
+    // create-link.js. Isso é mais seguro e mais correto do que adivinhar
+    // só pelo valor pago: um valor pequeno de doação não vira "pagamento
+    // não reconhecido" e um valor que coincida com outro plano não libera
+    // o que não devia, porque sempre conferimos o valor contra o preço
+    // esperado daquele tier específico.
+    const prefixo = String(order_nsu).split('-')[0];
+    const ehDoacao = prefixo.indexOf('doacao') === 0;
+    const precoEsperado = PRECOS[prefixo];
+
+    if (ehDoacao) {
+      const confirmado = !!(pago && typeof valor === 'number' && valor > 0);
+      return resposta(200, { paid: confirmado, isDonation: true, amount: valor });
+    }
+
     let tier = null;
-    if (pago && typeof valor === 'number') {
+    if (pago && precoEsperado && typeof valor === 'number' && valor >= precoEsperado) {
+      tier = prefixo;
+    } else if (pago && typeof valor === 'number') {
+      // fallback pro jeito antigo (só por faixa de valor), só pra não
+      // quebrar um link antigo que já estivesse em andamento
       if (valor >= 1990) tier = 'limpo';
       else if (valor >= 990) tier = 'basico';
     }
