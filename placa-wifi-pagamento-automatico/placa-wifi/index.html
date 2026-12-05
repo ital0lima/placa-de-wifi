@@ -450,7 +450,7 @@ h3{
 
       <div class="field" id="campo-logo">
         <label for="btn-logo">Logo do seu negócio</label>
-        <span class="hint">Aparece grande no topo da placa. Aceita PNG ou JPG. Logo com fundo transparente fica melhor.</span>
+        <span class="hint">Aparece grande no topo da placa e também centralizada dentro do QR code. Aceita PNG ou JPG. Logo com fundo transparente fica melhor.</span>
         <div class="logorow" id="logo-livre" hidden>
           <input type="file" id="logo" accept="image/png,image/jpeg,image/webp" hidden>
           <button type="button" class="ghost" id="btn-logo">Escolher imagem</button>
@@ -507,6 +507,7 @@ h3{
       <div class="placa-box">
         <img id="saida" alt="Prévia da placa de Wi-Fi" hidden>
         <div id="vazio">Escreva o nome da sua rede pra placa aparecer aqui.</div>
+        <button type="button" class="botao-plano" id="btn-baixar" style="margin-top:14px" hidden>Baixar placa (PNG)</button>
         <div class="salvar" id="salvar-box"></div>
       </div>
     </div>
@@ -655,6 +656,7 @@ h3{
     textoLiberado: document.getElementById('texto-liberado'),
     btnBasico: document.getElementById('btn-basico'),
     btnLimpo: document.getElementById('btn-limpo'),
+    btnBaixar: document.getElementById('btn-baixar'),
     precoBasico: document.getElementById('preco-basico'),
     precoLimpo: document.getElementById('preco-limpo'),
     statusPagamento: document.getElementById('status-pagamento'),
@@ -689,8 +691,9 @@ h3{
     el.logoTravada.hidden = p;
     el.boxComprar.hidden = p;
     el.boxLiberado.hidden = !p;
+    el.btnBaixar.hidden = !p || el.saida.hidden;
     el.salvarBox.innerHTML = p
-      ? '<b>Pra guardar a placa:</b> no celular, segure o dedo na imagem e toque em <b>Salvar imagem</b>. No computador, clique com o botão direito e escolha <b>Salvar imagem como</b>. Depois é só mandar imprimir.'
+      ? 'Se o download não começar sozinho (acontece em alguns iPhones), a imagem abre numa aba nova — é só tocar em <b>compartilhar</b> e depois em <b>salvar foto</b>.'
       : '<b>Essa é a prévia.</b> O código já funciona de verdade: aponte a câmera do seu celular aí na imagem e veja ele conectar. Pra baixar sem o riscado, <a href="#comprar" style="color:var(--accent);font-weight:600">veja os valores aqui embaixo</a>.';
     if(p){
       el.textoLiberado.textContent = modo === 'limpo'
@@ -845,6 +848,22 @@ h3{
     render();
   });
 
+  /* ---------- baixar a placa ---------- */
+  el.btnBaixar.addEventListener('click', function(){
+    if(!pago() || el.saida.hidden || !el.saida.src) return;
+    var base = (el.negocio.value.trim() || el.ssid.value.trim() || 'placa-wifi')
+      .toLowerCase()
+      .normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-+|-+$)/g, '');
+    var a = document.createElement('a');
+    a.href = el.saida.src;
+    a.download = (base || 'placa-wifi') + '.png';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+
   /* ---------- botões de cor ---------- */
   ORDEM.forEach(function(nome){
     var b = document.createElement('button');
@@ -967,6 +986,25 @@ h3{
           ctx.fillRect(qx + c * cell, qy + r * cell, cell + 0.7, cell + 0.7);
         }
       }
+    }
+
+    /* logo centralizada por cima do QR — só depois de pago, e só se
+       tiver logo. O QR é gerado com correção de erro alta (nível H)
+       lá no render(), exatamente pra aguentar esse "buraco" no meio
+       e continuar escaneando sem problema.                         */
+    if(pago() && logoImg){
+      var placa = cardW * 0.26;
+      var px = cardX + cardW / 2 - placa / 2;
+      var py = cardY + cardW / 2 - placa / 2;
+      ctx.fillStyle = '#ffffff';
+      roundRect(px, py, placa, placa, placa * 0.22);
+      ctx.fill();
+      var padLogo = placa * 0.14;
+      var maxLado = placa - padLogo * 2;
+      var escLogo = Math.min(maxLado / logoImg.naturalWidth, maxLado / logoImg.naturalHeight);
+      var llw = logoImg.naturalWidth * escLogo;
+      var llh = logoImg.naturalHeight * escLogo;
+      ctx.drawImage(logoImg, cardX + cardW / 2 - llw / 2, cardY + cardW / 2 - llh / 2, llw, llh);
     }
   }
 
@@ -1140,11 +1178,12 @@ h3{
       el.saida.hidden = true;
       el.vazio.hidden = false;
       el.salvarBox.hidden = true;
+      el.btnBaixar.hidden = true;
       return;
     }
     var qr;
     try{
-      qr = qrcode(0, 'M');
+      qr = qrcode(0, 'H');
       qr.addData(dados);
       qr.make();
     }catch(e){
@@ -1152,6 +1191,7 @@ h3{
       el.vazio.hidden = false;
       el.vazio.textContent = 'Não consegui montar a placa agora. Confira se o nome da rede e a senha estão certos, ou atualize a página.';
       el.salvarBox.hidden = true;
+      el.btnBaixar.hidden = true;
       return;
     }
     desenhar(qr);
@@ -1159,6 +1199,7 @@ h3{
     el.saida.hidden = false;
     el.vazio.hidden = true;
     el.salvarBox.hidden = false;
+    el.btnBaixar.hidden = !pago();
   }
 
   /* ---------- eventos ---------- */
